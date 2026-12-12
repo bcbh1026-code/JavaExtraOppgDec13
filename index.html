@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Foodfest Booking</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🍴 FoodFest</h1>
+      <nav><a href="#events">Events</a><a href="#booking">Booking</a></nav>
+    </header>
+
+    <main>
+      <section>
+        <h2>Food experience in Bergen</h2>
+        <p>
+          Bestill billetter til spennende matarrangementer med lokale kokker og
+          smaker.
+        </p>
+      </section>
+
+      <section id="events">
+        <h2>Available Events</h2>
+        <div class="events">
+          <article class="card">
+            <img
+              src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600"
+            />
+            <div>
+              <h3>Street Food Festival</h3>
+              <p>Smak gatemat fra hele verden.</p>
+              <p>
+                📅 15. juni 2026<br />🕒 18:00<br />📍 Bergen sentrum<br />💰
+                450 kr
+              </p>
+              <button onclick="velg('Street Food Festival', 450)">
+                Velg event
+              </button>
+            </div>
+          </article>
+          <article class="card">
+            <img
+              src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?w=600"
+            />
+            <div>
+              <h3>Nordisk Gourmetkveld</h3>
+              <p>En eksklusiv kveld med nordiske råvarer.</p>
+              <p>
+                📅 22. juni 2026<br />🕒 19:00<br />📍 Bryggen<br />💰 650 kr
+              </p>
+              <button onclick="velg('Nordisk Gourmetkveld', 650)">
+                Velg event
+              </button>
+            </div>
+          </article>
+          <article class="card">
+            <img
+              src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600"
+            />
+            <div>
+              <h3>Pastakurs</h3>
+              <p>Lær å lage fersk pasta fra bunnen av.</p>
+              <p>
+                📅 29. juni 2026<br />🕒 17:00<br />📍 Mathallen<br />💰 500 kr
+              </p>
+              <button onclick="velg('Pastakurs', 500)">Velg event</button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="booking">
+        <h2>Book billetter</h2>
+        <form onsubmit="book(event)">
+          <label>Valgt event</label><input id="event" readonly required />
+          <label>Antall billetter</label
+          ><input
+            id="antall"
+            type="number"
+            min="1"
+            value="1"
+            oninput="oppdater()"
+            required
+          />
+          <label>Navn</label><input id="navn" required /> <label>E-post</label
+          ><input id="epost" type="email" required />
+          <p class="price">Totalpris: <span id="total">0</span> kr</p>
+          <button>Send booking</button>
+        </form>
+        <div class="summary">
+          <h3>Booking-oppsummering</h3>
+          <p id="oppsummering">Velg et event for å starte.</p>
+        </div>
+        <div class="confirm" id="bekreftelse"></div>
+      </section>
+    </main>
+    <footer>© 2026 FoodFest</footer>
+  </body>
+</html>
