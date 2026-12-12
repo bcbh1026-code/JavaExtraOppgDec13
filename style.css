@@ -23,12 +23,42 @@ nav a {
 }
 
 .top-left-icon {
-  position: fixed; /* Keeps it at the top-left even when scrolling */
-  top: 15px; /* Distance from the top edge */
-  left: 5px; /* Distance from the left edge */
-  width: 58px; /* Adjust size as needed */
-  height: auto;
+  display: flex;
+
   z-index: 1000; /* Ensures it stays above other elements */
+}
+
+.top-left-icon {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+
+  /* Flashes 3 times over 2.4 seconds */
+  animation: flashLogo 0.8s ease-in-out 3;
+}
+/* Keyframes for the logo flashing effect */
+@keyframes flashLogo {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.2; /* Dims down */
+    transform: scale(0.95); /* Slight shrink for a smooth pulse */
+  }
+}
+
+/* Keyframes to hide the splash screen completely */
+@keyframes fadeOutSplash {
+  0% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden; /* Ensures users can click elements underneath */
+  }
 }
 
 main {
