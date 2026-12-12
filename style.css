@@ -22,6 +22,15 @@ nav a {
   text-decoration: none;
 }
 
+.top-left-icon {
+  position: fixed; /* Keeps it at the top-left even when scrolling */
+  top: 15px; /* Distance from the top edge */
+  left: 5px; /* Distance from the left edge */
+  width: 58px; /* Adjust size as needed */
+  height: auto;
+  z-index: 1000; /* Ensures it stays above other elements */
+}
+
 main {
   max-width: 1000px;
   margin: auto;

@@ -8,8 +8,17 @@
   </head>
   <body>
     <header>
-      <h1>🍴 FoodFest</h1>
-      <nav><a href="#events">Events</a><a href="#booking">Booking</a></nav>
+      <h1>FoodFest</h1>
+      <nav>
+        <a href="#events">Events</a><a href="#booking">Booking</a>
+        <a href="/">
+          <img
+            src="images/foodfest.jpg"
+            alt="Site Logo"
+            class="top-left-icon"
+          />
+        </a>
+      </nav>
     </header>
 
     <main>
@@ -25,11 +34,9 @@
         <h2>Available Events</h2>
         <div class="events">
           <article class="card">
-            <img
-              src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600"
-            />
+            <img src="images/mexican.jpg" />
             <div>
-              <h3>Street Food Festival</h3>
+              <h3>Mexican Food</h3>
               <p>Smak gatemat fra hele verden.</p>
               <p>
                 📅 15. juni 2026<br />🕒 18:00<br />📍 Bergen sentrum<br />💰
@@ -41,31 +48,27 @@
             </div>
           </article>
           <article class="card">
-            <img
-              src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?w=600"
-            />
+            <img src="images/japanese.jpg" />
             <div>
-              <h3>Nordisk Gourmetkveld</h3>
-              <p>En eksklusiv kveld med nordiske råvarer.</p>
+              <h3>Japansk Gourmetkveld</h3>
+              <p>En eksklusiv kveld med japan råvarer.</p>
               <p>
                 📅 22. juni 2026<br />🕒 19:00<br />📍 Bryggen<br />💰 650 kr
               </p>
-              <button onclick="velg('Nordisk Gourmetkveld', 650)">
+              <button onclick="velg('Japansk Gourmetkveld', 650)">
                 Velg event
               </button>
             </div>
           </article>
           <article class="card">
-            <img
-              src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?w=600"
-            />
+            <img src="images/thai.jpg" />
             <div>
-              <h3>Pastakurs</h3>
-              <p>Lær å lage fersk pasta fra bunnen av.</p>
+              <h3>Thaimat</h3>
+              <p>Lær å lage fersk kylling.</p>
               <p>
                 📅 29. juni 2026<br />🕒 17:00<br />📍 Mathallen<br />💰 500 kr
               </p>
-              <button onclick="velg('Pastakurs', 500)">Velg event</button>
+              <button onclick="velg('Steak', 500)">Velg event</button>
             </div>
           </article>
         </div>
