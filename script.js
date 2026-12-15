@@ -31,7 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
       "Takk! Bookingen er sendt.";
 
     summary.hidden = false; // show the summary box
-    form.hidden = true; // hide the form while the summary is shown
+    form.hidden = true; // hide the form when summary is shown, so form disappears
     summary.scrollIntoView({ behavior: "smooth" });
   }
 
@@ -44,14 +44,14 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // 4. Reset for a new booking
   function newBooking() {
-    form.reset(); // clears name, email, tickets and event
+    form.reset(); // clears data
     calculatePrice(); // total matches the default event again
     summary.hidden = true;
     form.hidden = false;
     document.getElementById("navn").focus();
   }
 
-  // Connect events
+  // Connect events with html
   eventSelect.addEventListener("change", calculatePrice);
   antallInput.addEventListener("input", calculatePrice);
   form.addEventListener("submit", book);
