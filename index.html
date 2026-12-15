@@ -93,6 +93,32 @@
         </form>
 
         <p id="bekreftelse"></p>
+
+        <section id="booking">
+          <h2>Book billetter</h2>
+          <form onsubmit="book(event)">
+            <label>Valgt event</label><input id="event" required />
+            <label>Antall billetter</label
+            ><input
+              id="antall"
+              type="number"
+              min="1"
+              value="1"
+              oninput="oppdater()"
+              required
+            />
+            <label>Navn</label><input id="navn" required /> <label>E-post</label
+            ><input id="epost" type="email" required />
+            <p class="price">Totalpris: <span id="total">0</span> kr</p>
+            <button>Send booking</button>
+          </form>
+        </section>
+
+        <div class="summary">
+          <h3>Booking-oppsummering</h3>
+          <p id="oppsummering">Velg et event for å starte.</p>
+        </div>
+        <div class="confirm" id="bekreftelse"></div>
       </section>
     </main>
     <footer>© 2026 FoodFest</footer>
