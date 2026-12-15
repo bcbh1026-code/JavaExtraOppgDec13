@@ -59,14 +59,6 @@ nav a {
   }
 }
 
-.top-left-icon {
-  width: 120px;
-  height: 120px;
-  object-fit: cover;
-
-  /* Flashes 3 times over 2.4 seconds */
-  animation: flashLogo 0.8s ease-in-out 3;
-}
 /* Keyframes for the logo flashing effect */
 @keyframes flashLogo {
   0%,
