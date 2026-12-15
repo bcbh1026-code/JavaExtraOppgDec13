@@ -157,3 +157,34 @@ select {
   font-weight: bold;
   color: #7b2d26;
 }
+/* this is for small screens */
+
+@media (max-width: 700px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+
+  header nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  header nav a {
+    margin-left: 0;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+  h2 {
+    font-size: 22px;
+  }
+
+  .btn {
+    width: 100%;
+    padding: 14px;
+  } /* easy to tap */
+}
