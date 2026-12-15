@@ -11,7 +11,7 @@
     <header>
       <h1>FoodFest</h1>
       <nav>
-        <a href="#events">Events</a><a href="#booking">Booking</a>
+        <a href="#events">Eventer</a><a href="#booking">Booking</a>
         <a href="/">
           <img
             src="images/foodfest.jpg"
@@ -24,7 +24,7 @@
 
     <main>
       <section>
-        <h2>Food experience in Bergen</h2>
+        <h2>Mat opplevelse i Bergen</h2>
         <p>
           Bestill billetter til spennende matarrangementer med lokale kokker og
           smaker.
@@ -32,14 +32,16 @@
       </section>
 
       <section id="events">
-        <h2>Available Events</h2>
+        <h2>Tilgjengelig Eventer</h2>
         <div class="events">
           <article class="card">
             <img src="images/mexican.jpg" />
             <div>
-              <h3>Mexican Food</h3>
+              <h3>Mexican Mat</h3>
               <p>Smak gatemat fra hele verden.</p>
-              <p>📅 15. juni 2026<br />🕒 18:00<br />📍 Bergen sentrum<br /></p>
+              <p>
+                📅 15. juni 2026<br />🕒 18:00<br />📍 Bergen sentrum<br />400NOK
+              </p>
             </div>
           </article>
           <article class="card">
@@ -47,7 +49,7 @@
             <div>
               <h3>Japansk Gourmetkveld</h3>
               <p>En eksklusiv kveld med japan råvarer.</p>
-              <p>📅 22. juni 2026<br />🕒 19:00<br />📍 Bryggen<br /></p>
+              <p>📅 22. juni 2026<br />🕒 19:00<br />📍 Bryggen<br />500NOK</p>
             </div>
           </article>
           <article class="card">
@@ -55,17 +57,18 @@
             <div>
               <h3>Thaimat</h3>
               <p>Lær å lage fersk kylling.</p>
-              <p>📅 29. juni 2026<br />🕒 17:00<br />📍 Mathallen<br /></p>
+              <p>
+                📅 29. juni 2026<br />🕒 17:00<br />📍 Mathallen<br />300NOK
+              </p>
             </div>
           </article>
         </div>
       </section>
+
       <section id="booking">
         <h2>Book billetter</h2>
-
         <form id="bookingForm">
           <label for="Valgtevent">Valgt Event</label>
-
           <select id="Valgtevent" required>
             <option value="Mexican Mat" data-pris="400">
               Mexican Mat - 400 NOK
@@ -92,7 +95,23 @@
           <button type="submit">Send booking</button>
         </form>
 
-        <p id="bekreftelse"></p>
+        <!-- Booking summary -->
+
+        <section id="Oppsummering">
+          <h2>Oppssummering</h2>
+          <div class="summary" id="summary" hidden>
+            <h3>Booking-oppsummering</h3>
+            <p>Event: <span id="sumEvent"></span></p>
+            <p>Antall billetter: <span id="sumAntall"></span></p>
+            <p>Navn: <span id="sumNavn"></span></p>
+            <p>E-post: <span id="sumEpost"></span></p>
+            <p>
+              Totalpris: <strong><span id="sumTotal"></span> kr</strong>
+            </p>
+            <p id="bekreftelse"></p>
+            <button type="button" id="newBookingBtn">Ny booking</button>
+          </div>
+        </section>
       </section>
     </main>
     <footer>© 2026 FoodFest</footer>
