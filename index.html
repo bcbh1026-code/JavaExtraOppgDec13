@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Foodfest Booking</title>
     <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
     <header>
@@ -38,13 +39,7 @@
             <div>
               <h3>Mexican Food</h3>
               <p>Smak gatemat fra hele verden.</p>
-              <p>
-                📅 15. juni 2026<br />🕒 18:00<br />📍 Bergen sentrum<br />💰
-                450 kr
-              </p>
-              <button onclick="velg('Street Food Festival', 450)">
-                Velg event
-              </button>
+              <p>📅 15. juni 2026<br />🕒 18:00<br />📍 Bergen sentrum<br /></p>
             </div>
           </article>
           <article class="card">
@@ -52,12 +47,7 @@
             <div>
               <h3>Japansk Gourmetkveld</h3>
               <p>En eksklusiv kveld med japan råvarer.</p>
-              <p>
-                📅 22. juni 2026<br />🕒 19:00<br />📍 Bryggen<br />💰 650 kr
-              </p>
-              <button onclick="velg('Japansk Gourmetkveld', 650)">
-                Velg event
-              </button>
+              <p>📅 22. juni 2026<br />🕒 19:00<br />📍 Bryggen<br /></p>
             </div>
           </article>
           <article class="card">
@@ -65,18 +55,27 @@
             <div>
               <h3>Thaimat</h3>
               <p>Lær å lage fersk kylling.</p>
-              <p>
-                📅 29. juni 2026<br />🕒 17:00<br />📍 Mathallen<br />💰 500 kr
-              </p>
-              <button onclick="velg('Steak', 500)">Velg event</button>
+              <p>📅 29. juni 2026<br />🕒 17:00<br />📍 Mathallen<br /></p>
             </div>
           </article>
         </div>
       </section>
       <section id="booking">
         <h2>Book billetter</h2>
-        <form onsubmit="book(event)">
-          <label>Valgt event</label><input id="event" readonly required />
+
+        <form id="bookingForm">
+          <label for="Valgtevent">Valgt Event</label>
+
+          <select id="Valgtevent" required>
+            <option value="Mexican Mat" data-pris="400">
+              Mexican Mat - 400 NOK
+            </option>
+            <option value="Japansk Gourmetkveld" data-pris="500">
+              Japansk Mat - 500 NOK
+            </option>
+            <option value="Thaimat" data-pris="300">Thai Mat - 300 NOK</option>
+          </select>
+
           <label>Antall billetter</label
           ><input
             id="antall"
@@ -88,14 +87,12 @@
           />
           <label>Navn</label><input id="navn" required /> <label>E-post</label
           ><input id="epost" type="email" required />
+
           <p class="price">Totalpris: <span id="total">0</span> kr</p>
-          <button>Send booking</button>
+          <button type="submit">Send booking</button>
         </form>
-        <div class="summary">
-          <h3>Booking-oppsummering</h3>
-          <p id="oppsummering">Velg et event for å starte.</p>
-        </div>
-        <div class="confirm" id="bekreftelse"></div>
+
+        <p id="bekreftelse"></p>
       </section>
     </main>
     <footer>© 2026 FoodFest</footer>
