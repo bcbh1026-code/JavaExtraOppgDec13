@@ -1,61 +1,51 @@
 console.log("script loaded");
 
-document.addEventListener("DOMContentLoaded", function () {
-  const form = document.getElementById("bookingForm");
-  const eventSelect = document.getElementById("Valgtevent");
-  const antallInput = document.getElementById("antall");
-  const totalEl = document.getElementById("total");
-  const summary = document.getElementById("summary");
-  const newBookingBtn = document.getElementById("newBookingBtn");
+const form = document.getElementById("bookingForm");
+const eventSelect = document.getElementById("Valgtevent");
+const antallInput = document.getElementById("antall");
+const total = document.getElementById("total");
+const summary = document.getElementById("summary");
+const newBookingBtn = document.getElementById("newBookingBtn");
 
-  // 1. Calculate the live price
-  function calculatePrice() {
-    const valgt = eventSelect.options[eventSelect.selectedIndex];
-    const pris = Number(valgt.dataset.pris) || 0;
-    const antall = Number(antallInput.value) || 0;
-    const total = pris * antall;
-    totalEl.textContent = total;
-    return total;
-  }
+//  Show the price
+function showPrice() {
+  const chosen = eventSelect.options[eventSelect.selectedIndex];
+  const price = Number(chosen.dataset.pris);
+  const tickets = Number(antallInput.value);
+  total.textContent = price * tickets;
+}
 
-  // 2. Fill the summary after sending
-  function showSummary(total) {
-    document.getElementById("sumEvent").textContent = eventSelect.value;
-    document.getElementById("sumAntall").textContent = antallInput.value;
-    document.getElementById("sumNavn").textContent =
-      document.getElementById("navn").value;
-    document.getElementById("sumEpost").textContent =
-      document.getElementById("epost").value;
-    document.getElementById("sumTotal").textContent = total;
-    document.getElementById("bekreftelse").textContent =
-      "Takk! Bookingen er sendt.";
+// Send the booking
+function sendBooking(e) {
+  e.preventDefault(); // reloading prevention
 
-    summary.hidden = false; // show the summary box
-    form.hidden = true; // hide the form when summary is shown, so form disappears
-    summary.scrollIntoView({ behavior: "smooth" });
-  }
+  document.getElementById("sumEvent").textContent = eventSelect.value;
+  document.getElementById("sumAntall").textContent = antallInput.value;
+  document.getElementById("sumNavn").textContent =
+    document.getElementById("navn").value;
+  document.getElementById("sumEpost").textContent =
+    document.getElementById("epost").value;
+  document.getElementById("sumTotal").textContent = total.textContent;
+  document.getElementById("bekreftelse").textContent =
+    "Takk! Bookingen er sendt.";
 
-  // 3. Send the form
-  function book(e) {
-    e.preventDefault();
-    const total = calculatePrice();
-    showSummary(total);
-  }
+  form.hidden = true; // hide the form when clicked
+  summary.hidden = false; // show the summary
+}
 
-  // 4. Reset for a new booking
-  function newBooking() {
-    form.reset(); // clears data
-    calculatePrice(); // total matches the default event again
-    summary.hidden = true;
-    form.hidden = false;
-    document.getElementById("navn").focus();
-  }
+// Start a new booking
+function newBooking() {
+  form.reset(); // clear form
+  showPrice(); // price for the first event again
+  summary.hidden = true; // hide the summary
+  form.hidden = false; // show the form
+}
 
-  // Connect events with html
-  eventSelect.addEventListener("change", calculatePrice);
-  antallInput.addEventListener("input", calculatePrice);
-  form.addEventListener("submit", book);
-  newBookingBtn.addEventListener("click", newBooking);
+// Connect the HTML to the functions, java and html conections
+eventSelect.addEventListener("change", showPrice);
+antallInput.addEventListener("input", showPrice);
+form.addEventListener("submit", sendBooking);
+newBookingBtn.addEventListener("click", newBooking);
 
-  calculatePrice();
-});
+//  Run once when the page opens
+showPrice();
